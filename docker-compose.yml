@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  buildspace-bot:
+    build: .
+    container_name: buildspace-bot
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - ./buildspace_bot.db:/app/buildspace_bot.db
+      - ./logs:/app/logs
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '10m'
+        max-file: '3'
